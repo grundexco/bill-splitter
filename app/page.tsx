@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import SaveSplit from "./SaveSplit";
 import { formatCents, parseCents, splitBill } from "./split";
-import ThemeToggle from "./ThemeToggle";
 
 const TIP_PRESETS = [0, 15, 18, 20, 25];
 const MIN_PEOPLE = 1;
@@ -55,11 +55,8 @@ export default function Home() {
   return (
     <main className="page">
       <header className="masthead">
-        <div>
-          <h1>Bill Splitter</h1>
-          <p>Enter the bill, pick a tip, and see what everyone owes.</p>
-        </div>
-        <ThemeToggle />
+        <h1>Split the bill</h1>
+        <p>Enter the bill, pick a tip, and see what everyone owes.</p>
       </header>
 
       <div className="layout">
@@ -170,6 +167,19 @@ export default function Home() {
               <dd>{formatCents(result?.totalCents ?? 0)}</dd>
             </div>
           </dl>
+
+          <SaveSplit
+            split={
+              result && {
+                bill_cents: result.billCents,
+                tip_percent: tipPercent,
+                people,
+                tip_cents: result.tipCents,
+                total_cents: result.totalCents,
+                per_person_cents: groups[0].cents,
+              }
+            }
+          />
         </section>
       </div>
     </main>

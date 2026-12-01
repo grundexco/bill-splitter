@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import SiteHeader from "./SiteHeader";
 
 export const metadata: Metadata = {
   title: "Bill Splitter",
-  description: "Split a bill and tip evenly between friends.",
+  description: "Split a bill and tip evenly between friends, and keep a history of your splits.",
 };
 
 // Runs before the page paints: use the saved choice, otherwise follow the
@@ -34,7 +35,10 @@ export default function RootLayout({
         <Script id="theme" strategy="beforeInteractive">
           {themeScript}
         </Script>
-        {children}
+        <div className="shell">
+          <SiteHeader />
+          {children}
+        </div>
       </body>
     </html>
   );
