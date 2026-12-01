@@ -8,8 +8,10 @@ export const metadata: Metadata = {
   description: "Split a bill and tip evenly between friends, and keep a history of your splits.",
 };
 
-// Runs before the page paints: use the saved choice, otherwise follow the
-// computer's light/dark setting (and keep following it until the user picks one).
+// Applies the saved choice, otherwise follows the computer's light/dark setting
+// (and keeps following it until the user picks one). In production Next.js runs
+// this as soon as its runtime loads, so globals.css also picks the system theme
+// on its own for the very first paint.
 const themeScript = `(function () {
   var media = window.matchMedia("(prefers-color-scheme: dark)");
   function apply() {

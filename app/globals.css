@@ -1,4 +1,7 @@
-/* Light theme (default). The inline script in layout.tsx sets data-theme before first paint. */
+/* Light theme (default).
+   Before any JavaScript runs, <html> has no data-theme, so the media query further
+   down picks light or dark from the computer's setting — the first paint is already
+   right. The script in layout.tsx then sets data-theme (the saved choice, if any). */
 :root {
   color-scheme: light;
 
@@ -27,6 +30,24 @@
   --accent-soft: #173a2f;
   --summary-bg: #1d6b51;
   --danger: #f2867d;
+}
+
+/* Same dark values, used only until the theme script has run (no data-theme yet)
+   on a computer set to dark mode. Keep in sync with the block above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --bg: #121715;
+    --card: #1b2220;
+    --ink: #e8ecea;
+    --muted: #9aa6a1;
+    --line: #2e3835;
+    --accent: #5cc99f;
+    --accent-soft: #173a2f;
+    --summary-bg: #1d6b51;
+    --danger: #f2867d;
+  }
 }
 
 * {
@@ -155,6 +176,16 @@ body,
 
 :root[data-theme="dark"] .theme-toggle .sun {
   display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle .moon {
+    display: none;
+  }
+
+  :root:not([data-theme]) .theme-toggle .sun {
+    display: block;
+  }
 }
 
 .masthead h1 {
