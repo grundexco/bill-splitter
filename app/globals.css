@@ -1,5 +1,5 @@
+/* Light theme (default). The inline script in layout.tsx sets data-theme before first paint. */
 :root {
-  /* Light theme only: stops the browser from darkening form controls on its own. */
   color-scheme: light;
 
   --bg: #f6f3ee;
@@ -9,8 +9,24 @@
   --line: #e3ddd3;
   --accent: #1f7a5c;
   --accent-soft: #e3f1eb;
+  --summary-bg: #1f7a5c;
   --danger: #b3261e;
   --radius: 14px;
+}
+
+/* Dark theme: same variable names, darker surfaces, lighter accent. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121715;
+  --card: #1b2220;
+  --ink: #e8ecea;
+  --muted: #9aa6a1;
+  --line: #2e3835;
+  --accent: #5cc99f;
+  --accent-soft: #173a2f;
+  --summary-bg: #1d6b51;
+  --danger: #f2867d;
 }
 
 * {
@@ -37,6 +53,50 @@ input {
   max-width: 880px;
   margin: 0 auto;
   padding: 56px 20px 72px;
+}
+
+html,
+body,
+.card,
+.chip,
+.stepper button {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Theme toggle: shows a moon in light mode, a sun in dark mode. */
+.theme-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle .sun,
+:root[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .sun {
+  display: block;
 }
 
 .masthead h1 {
@@ -230,8 +290,8 @@ button:focus-visible,
 
 /* Summary */
 .summary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--summary-bg);
+  border-color: var(--summary-bg);
   color: #fff;
   position: sticky;
   top: 24px;

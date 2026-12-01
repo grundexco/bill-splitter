@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatCents, parseCents, splitBill } from "./split";
+import ThemeToggle from "./ThemeToggle";
 
 const TIP_PRESETS = [0, 15, 18, 20, 25];
 const MIN_PEOPLE = 1;
@@ -54,8 +55,11 @@ export default function Home() {
   return (
     <main className="page">
       <header className="masthead">
-        <h1>Bill Splitter</h1>
-        <p>Enter the bill, pick a tip, and see what everyone owes.</p>
+        <div>
+          <h1>Bill Splitter</h1>
+          <p>Enter the bill, pick a tip, and see what everyone owes.</p>
+        </div>
+        <ThemeToggle />
       </header>
 
       <div className="layout">
